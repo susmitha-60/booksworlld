@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book World | Read, Buy, Sell & Exchange</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff8f5;
+    color: #292238;
+}
+
+header {
+    background: #321c48;
+    color: white;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg,#45235e,#a44d83);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+input, select, textarea {
+    padding: 12px;
+    margin: 7px 0;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+.search {
+    max-width: 500px;
+    margin: auto;
+}
+
+section {
+    padding: 40px 6%;
+}
+
+h2 {
+    text-align: center;
+    color: #542b70;
+    margin-bottom: 25px;
+}
+
+.categories, .book-grid, .audio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 20px;
+}
+
+.category {
+    background: #f0e2f6;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.book-card, .audio-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000015;
+    padding-bottom: 15px;
+}
+
+.cover {
+    height: 210px;
+    padding: 25px 15px;
+    color: white;
+    background: linear-gradient(140deg,#49245f,#bd729c);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.cover h3 {
+    font-family: Georgia,serif;
+    font-size: 23px;
+}
+
+.book-info {
+    padding: 15px;
+}
+
+.book-info p, .audio-card p {
+    margin: 10px 0;
+    color: #62596a;
+    font-size: 14px;
+}
+
+button, .btn {
+    background: #7a3e91;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover, .btn:hover {
+    background: #4d245e;
+}
+
+.story-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin: auto;
+}
+
+.form-box {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.listing {
+    background: white;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #00000010;
+}
+
+footer {
+    text-align: center;
+    background: #321c48;
+    color: white;
+    padding: 25px;
+}
+
+@media(max-width:650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav {
+        text-align: center;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 Book World</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#library">Books</a>
+        <a href="#stories">Stories</a>
+        <a href="#audio">Audiobooks</a>
+        <a href="#market">Marketplace</a>
+        <a href="#upload">Upload</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Welcome to Book World 📖</h1>
+    <p>Read • Listen • Buy • Sell • Exchange</p>
+    <p>Discover your next favourite book in English and Telugu.</p>
+
+    <div class="search">
+        <input type="text" id="search"
+        placeholder="Search your favourite book..."
+        oninput="showBooks()">
+    </div>
+</section>
+
+<section>
+    <h2>Explore Categories</h2>
+    <div class="categories">
+        <div class="category" onclick="filterBooks('Engineering')">⚙️ Engineering</div>
+        <div class="category" onclick="filterBooks('Competitive Exams')">🎯 Competitive Exams</div>
+        <div class="category" onclick="filterBooks('Children')">🧸 Children's Books</div>
+        <div class="category" onclick="filterBooks('Novels')">📖 Novels</div>
+        <div class="category" onclick="filterBooks('Telugu Stories')">🌼 Telugu Stories</div>
+        <div class="category" onclick="filterBooks('Business')">💡 Business</div>
+        <div class="category" onclick="filterBooks('Self Development')">🌱 Self Development</div>
+        <div class="category" onclick="filterBooks('Drawing')">🎨 Drawing</div>
+    </div>
+</section>
+
+<section id="library">
+    <h2>Our Book Library</h2>
+    <select id="categoryFilter" onchange="showBooks()">
+        <option value="All">All Categories</option>
+        <option>Engineering</option>
+        <option>Competitive Exams</option>
+        <option>Children</option>
+        <option>Novels</option>
+        <option>Telugu Stories</option>
+        <option>Business</option>
+        <option>Self Development</option>
+        <option>Drawing</option>
+    </select>
+
+    <div class="book-grid" id="bookGrid"></div>
+</section>
+
+<section id="stories">
+    <h2>Featured Story – How to Treat Her with Respect ❤️</h2>
+    <div class="story-box">
+        <h3>Meera and Arjun's Friendship</h3>
+        <p>
+        Meera and Arjun were good friends who slowly fell in love.
+        They understood that a happy relationship needs love,
+        trust and respect. Arjun always listened to Meera's
+        opinions and supported her dreams. Meera also encouraged
+        Arjun during difficult times. They never tried to control
+        each other. Whenever they had a misunderstanding, they
+        discussed the problem calmly. They respected each other's
+        families, friends and personal interests. They learned
+        to apologise when they made mistakes. They celebrated
+        each other's success and helped each other grow.
+        Their friendship became stronger because they trusted
+        one another. They realised that true love is not about
+        changing another person. It is about accepting, supporting
+        and respecting each other.
+        </p>
+        <br>
+        <b>Moral:</b> A good relationship grows through love,
+        trust, patience and mutual respect.
+    </div>
+</section>
+
+<section id="audio">
+    <h2>🎧 English and Telugu Audiobooks</h2>
+    <p style="text-align:center;margin-bottom:20px">
+        Select an audiobook to find listening examples on YouTube.
+    </p>
+    <div class="audio-grid" id="audioGrid"></div>
+</section>
+
+<section id="market">
+    <h2>📚 Book Marketplace</h2>
+    <p style="text-align:center">
+        Find used books, buy books or exchange books with other readers.
+    </p>
+    <div id="listingGrid"></div>
+</section>
+
+<section id="upload">
+    <h2>Upload Your Book</h2>
+    <div class="form-box">
+        <form id="bookForm">
+            <label>Book Title</label>
+            <input id="title" required placeholder="Enter book name">
+
+            <label>Your Name</label>
+            <input id="owner" required placeholder="Seller name">
+
+            <label>Book Category</label>
+            <select id="bookCategory">
+                <option>Engineering</option>
+                <option>Competitive Exams</option>
+                <option>Children</option>
+                <option>Novels</option>
+                <option>Telugu Stories</option>
+                <option>Business</option>
+                <option>Self Development</option>
+                <option>Drawing</option>
+            </select>
+
+            <label>Book Description</label>
+            <textarea id="description" required
+            placeholder="Describe your book"></textarea>
+
+            <label>Buy / Sell / Exchange</label>
+            <select id="type">
+                <option>For Sale</option>
+                <option>For Exchange</option>
+                <option>Free Book</option>
+            </select>
+
+            <label>Cost (₹)</label>
+            <input id="price" placeholder="Enter price or exchange details">
+
+            <label>Location</label>
+            <input id="location" required placeholder="City / Area">
+
+            <label>Book Condition</label>
+            <select id="condition">
+                <option>New</option>
+                <option>Like New</option>
+                <option>Good</option>
+                <option>Used</option>
+            </select>
+
+            <label>Contact Number</label>
+            <input id="phone" type="tel" required placeholder="Your phone number">
+
+            <label>Email</label>
+            <input id="email" type="email" required placeholder="Your email">
+
+            <button type="submit">Upload Book</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h3>📚 Book World</h3>
+    <p>Read More. Learn More. Share More.</p>
+    <p>© 2026 Book World. All Rights Reserved.</p>
+</footer>
+
+<script>
+const books = [
+["Data Structures and Algorithms","Engineering","Learn data structures, algorithms and problem solving."],
+["Database Management Systems","Engineering","Understand SQL, tables, keys and databases."],
+["Operating Systems","Engineering","Learn processes, memory and operating systems."],
+["Computer Networks","Engineering","Understand internet and network communication."],
+["Python Programming","Engineering","Learn Python from beginner level."],
+["Artificial Intelligence","Engineering","Discover AI and intelligent systems."],
+["Machine Learning","Engineering","Learn how computers identify patterns."],
+["Software Engineering","Engineering","Understand software development."],
+["Computer Organization","Engineering","Learn computer architecture."],
+["Web Technologies","Engineering","Learn HTML, CSS and JavaScript."],
+
+["General Knowledge","Competitive Exams","Improve your general awareness."],
+["Aptitude Practice","Competitive Exams","Practice quantitative aptitude."],
+["Reasoning Skills","Competitive Exams","Improve logical thinking."],
+["English Grammar","Competitive Exams","Learn English grammar."],
+["Current Affairs","Competitive Exams","Prepare for general awareness."],
+["Indian History","Competitive Exams","Study important historical events."],
+["Indian Polity","Competitive Exams","Understand the Indian Constitution."],
+["Basic Mathematics","Competitive Exams","Practice mathematics."],
+["Verbal Ability","Competitive Exams","Improve vocabulary and communication."],
+["Science Practice","Competitive Exams","Learn basic science."],
+
+["The Little Star","Children","A child learns to believe in dreams."],
+["The Honest Rabbit","Children","A story about honesty."],
+["The Clever Crow","Children","A story about intelligence."],
+["The Kind Elephant","Children","A story about helping others."],
+["The Magic Garden","Children","A garden teaches friendship."],
+["The Brave Girl","Children","A story about courage."],
+["The Little Farmer","Children","Learn the value of hard work."],
+["The Lost Puppy","Children","A story about kindness."],
+["The Rainbow","Children","A colourful adventure."],
+["The Helpful Friend","Children","A story about friendship."],
+
+["The Secret Garden","Novels","A story about friendship and nature."],
+["The Time Machine","Novels","A science-fiction adventure."],
+["The Mystery House","Novels","A suspenseful fictional mystery."],
+["The Young Explorer","Novels","An adventure story."],
+["The Golden Key","Novels","A journey of discovery."],
+["The Silent River","Novels","A story about family and life."],
+["Dreams of Tomorrow","Novels","An inspiring fictional journey."],
+["The Last Letter","Novels","A story about memories."],
+["The New Beginning","Novels","A story about fresh starts."],
+["The Blue Mountain","Novels","An adventure in the mountains."],
+
+["అమ్మ ప్రేమ","Telugu Stories","తల్లి ప్రేమ గురించి ఒక మంచి కథ."],
+["చిన్నారి కల","Telugu Stories","కలలను నిజం చేసుకునే కథ."],
+["మంచి స్నేహం","Telugu Stories","స్నేహం విలువను తెలిపే కథ."],
+["నిజాయితీ","Telugu Stories","నిజాయితీ గురించి ఒక కథ."],
+["ధైర్యవంతురాలు","Telugu Stories","ధైర్యం నేర్పించే కథ."],
+["రైతు విజయం","Telugu Stories","కష్టపడి పనిచేసిన రైతు కథ."],
+["తెలివైన కాకి","Telugu Stories","తెలివితేటల కథ."],
+["చిన్న దీపం","Telugu Stories","ఆశను చూపించే కథ."],
+["మంచి మనసు","Telugu Stories","దయ గురించి ఒక కథ."],
+["విజయ మార్గం","Telugu Stories","విజయం సాధించే కథ."],
+
+["Business Ideas for Beginners","Business","Simple business ideas for students."],
+["Entrepreneurship Guide","Business","Learn how to start a business."],
+["Small Business Planning","Business","Understand business planning."],
+["Marketing Basics","Business","Learn marketing fundamentals."],
+["Leadership Skills","Business","Become a better leader."],
+["Communication Skills","Business","Improve communication."],
+["The One Minute Manager","Business","A short introduction to management principles."],
+["Customer Service","Business","Learn customer relationship skills."],
+["Startup Ideas","Business","Explore new startup opportunities."],
+["Financial Basics","Business","Understand business money management."],
+
+["Positive Attitude","Self Development","Build a positive mindset."],
+["How to Overcome Laziness","Self Development","Build useful daily habits."],
+["How to Become Successful","Self Development","Learn discipline and persistence."],
+["How to Treat Him with Respect","Self Development","A story about healthy relationships."],
+["How to Treat Her with Respect","Self Development","A story about care and respect."],
+["Time Management","Self Development","Use your time wisely."],
+["Self Confidence","Self Development","Believe in your abilities."],
+["Public Speaking","Self Development","Improve your speaking skills."],
+["Goal Setting","Self Development","Create and achieve goals."],
+["Stress Management","Self Development","Learn calm and healthy habits."],
+
+["Drawing for Beginners","Drawing","Learn basic drawing skills."],
+["Pencil Sketching","Drawing","Practice pencil sketching."],
+["Nature Drawing","Drawing","Draw trees and flowers."],
+["Portrait Drawing","Drawing","Learn portrait basics."],
+["Colour Mixing","Drawing","Explore colour combinations."],
+["Cartoon Drawing","Drawing","Create cartoon characters."],
+["Landscape Art","Drawing","Draw beautiful landscapes."],
+["Mandala Art","Drawing","Practice mandala patterns."],
+["Flower Drawing","Drawing","Draw different flowers."],
+["Creative Designs","Drawing","Explore creative artwork."]
+];
+
+function showBooks() {
+    const query = document.getElementById("search").value.toLowerCase();
+    const category = document.getElementById("categoryFilter").value;
+
+    const result = books.filter(book =>
+        (category === "All" || book[1] === category) &&
+        (book[0] + book[1] + book[2]).toLowerCase().includes(query)
+    );
+
+    document.getElementById("bookGrid").innerHTML = result.map(book => `
+        <div class="book-card">
+            <div class="cover">
+                <small>BOOK WORLD</small>
+                <h3>${book[0]}</h3>
+                <small>${book[1]}</small>
+            </div>
+            <div class="book-info">
+                <h3>${book[0]}</h3>
+                <p>${book[2]}</p>
+                <button onclick="alert('${book[0]}: Sample description. Add full reading content for this book.')">
+                    Read More
+                </button>
+            </div>
+        </div>
+    `).join("") || "<p>No books found.</p>";
+}
+
+function filterBooks(category) {
+    document.getElementById("categoryFilter").value = category;
+    showBooks();
+    document.getElementById("library").scrollIntoView();
+}
+
+const audioBooks = [
+["English","The Secret Garden","A children's classic about friendship and nature."],
+["English","Alice in Wonderland","A magical adventure."],
+["English","Sherlock Holmes","Mystery and detective stories."],
+["English","The Wonderful Wizard of Oz","A journey about courage and friendship."],
+["English","The Time Machine","A science fiction adventure."],
+["English","The Happy Prince","A story about kindness."],
+["English","Pride and Prejudice","A classic novel about relationships."],
+["English","The Art of War","An introduction to strategy."],
+["English","Meditations","Reflections on life and discipline."],
+["English","The Selfish Giant","A story about kindness."],
+["Telugu","తెలుగు నీతి కథలు","పిల్లలకు మంచి అలవాట్లు నేర్పించే కథలు."],
+["Telugu","పంచతంత్ర కథలు","తెలివితేటలు మరియు నీతి కథలు."],
+["Telugu","వేమన పద్యాలు","జీవితానికి ఉపయోగపడే మంచి సందేశాలు."],
+["Telugu","తెలుగు జానపద కథలు","మన సంస్కృతి మరియు సంప్రదాయ కథలు."],
+["Telugu","అక్బర్ బీర్బల్ కథలు","తెలివి మరియు హాస్యం కలిగిన కథలు."],
+["Telugu","బాలల కథలు","పిల్లల కోసం ఆసక్తికరమైన కథలు."],
+["Telugu","రైతు కథలు","రైతుల జీవితం గురించి కథలు."],
+["Telugu","స్నేహం కథలు","స్నేహం విలువ తెలిపే కథలు."],
+["Telugu","విజయ కథలు","ప్రేరణ కలిగించే కథలు."],
+["Telugu","రామాయణ కథలు","రామాయణంలోని ప్రసిద్ధ కథలు."]
+];
+
+function renderAudio() {
+    document.getElementById("audioGrid").innerHTML = audioBooks.map(a => {
+        const url = "https://www.youtube.com/results?search_query=" +
+            encodeURIComponent(a[1] + " Telugu audiobook");
+        return `
+        <div class="audio-card">
+            <div class="book-info">
+                <h3>🎧 ${a[1]}</h3>
+                <p><b>Language:</b> ${a[0]}</p>
+                <p>${a[2]}</p>
+                <a class="btn" target="_blank" rel="noopener" href="${url}">
+                    Listen on YouTube
+                </a>
+            </div>
+        </div>`;
+    }).join("");
+}
+
+function loadListings() {
+    const data = JSON.parse(localStorage.getItem("bookWorldMarket") || "[]");
+
+    document.getElementById("listingGrid").innerHTML = data.map(b => `
+        <div class="listing">
+            <h3>${b.title} — ${b.type}</h3>
+            <p>${b.description}</p>
+            <p>Price: ₹${b.price || "Contact seller"}</p>
+            <p>Location: ${b.location}</p>
+            <p>Condition: ${b.condition}</p>
+            <p>Seller: ${b.owner}</p>
+            <p>Phone: <a href="tel:${b.phone}">${b.phone}</a></p>
+            <p>Email: <a href="mailto:${b.email}">${b.email}</a></p>
+            <a class="btn" href="tel:${b.phone}">
+                ${b.type === "For Sale" ? "Buy / Contact" :
+                b.type === "For Exchange" ? "Request Exchange" : "Request Book"}
+            </a>
+        </div>
+    `).join("") || "<p style='text-align:center'>No books listed yet. Upload your first book!</p>";
+}
+
+document.getElementById("bookForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const book = {
+        title: document.getElementById("title").value,
+        owner: document.getElementById("owner").value,
+        description: document.getElementById("description").value,
+        type: document.getElementById("type").value,
+        price: document.getElementById("price").value,
+        location: document.getElementById("location").value,
+        condition: document.getElementById("condition").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value
+    };
+
+    const data = JSON.parse(localStorage.getItem("bookWorldMarket") || "[]");
+    data.push(book);
+    localStorage.setItem("bookWorldMarket", JSON.stringify(data));
+
+    alert("Your book listing has been saved!");
+    this.reset();
+    loadListings();
+});
+
+showBooks();
+renderAudio();
+loadListings();
+</script>
+
+</body>
+</html>
